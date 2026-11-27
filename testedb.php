@@ -4,11 +4,13 @@ require __DIR__ ."/config/Database.php";
 require_once __DIR__ . "/models/bebida.php";
 require_once __DIR__ . "/models/prato.php";
 require_once __DIR__ . "/models/sobremesa.php";
+require_once __DIR__ . "/models/marmita.php";
 
 use RestauranteLegal\Config\Database;
 use RestauranteLegal\Models\Prato;
 use RestauranteLegal\Models\Bebida;
 use RestauranteLegal\Models\Sobremesa;
+use RestauranteLegal\Models\Marmita;
 
 $meuBancoDeDados = new Database(); //criando objeto database
 $minhaConexao = $meuBancoDeDados->conectar(); //chamando metodo conectar do Database
@@ -93,4 +95,29 @@ try {
 }catch(\Exception $th){
     echo $th->getMessage();
 }
+echo "<br><br>";
+echo "======= Primeira Marmita =======<br><br>";
 
+try {
+
+    $minhaMarmita = new Marmita(
+        1,
+        "Frango com arroz",
+        25.00,
+        "2026-11-25"
+    );
+
+    echo $minhaMarmita->getMarmitaHTML();
+
+    // Aplicando desconto de 10%
+    $minhaMarmita->aplicarDesconto(10);
+
+    echo "<br><br>Após o desconto:<br>";
+
+    echo $minhaMarmita->getMarmitaHTML();
+
+} catch (\Exception $th) {
+
+    echo $th->getMessage();
+
+}

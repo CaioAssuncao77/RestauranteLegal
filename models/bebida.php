@@ -11,7 +11,7 @@ class Bebida {
     private int $volumeML;
     private bool $alcoolico = false;
     private float $preco;
-    private string $tabela = "bebidas";
+
 
     // Construtor
     public function __construct(

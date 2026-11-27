@@ -3,7 +3,6 @@
 namespace RestauranteLegal\Models;
 
 use Exception;
-
 class Prato
 {
 
@@ -11,7 +10,7 @@ class Prato
     private string $nomePrato;
     private string $descricao;
     private float $preco;
-    private string $tabela = "pratos";
+
 
     //Construtor 
     public function __construct(
@@ -19,7 +18,7 @@ class Prato
         int $id,
         string $nome,
         string $descricao,
-        float $preco
+        float $preco,
     ) {
 
         // $this->idPrato = $id;
@@ -30,6 +29,7 @@ class Prato
         $this->setDescricao($descricao);
         //$this->preco = $preco;
         $this->setPreco($preco);
+
     }
     //Getters 
     public function getNomePrato(): string

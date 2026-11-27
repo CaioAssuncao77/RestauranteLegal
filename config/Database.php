@@ -12,7 +12,7 @@ private string $database = 'restaurantelegal_db';
 private string $user = 'root';
 private string $pwd = '';
 private string $port = '3306';
-private $conexao;
+private ?PDO $conexao;
 
 public function conectar(){
 
@@ -28,11 +28,8 @@ public function conectar(){
     }catch (\Throwable $e){
         return json_encode(["Erro"=> "O programa apresentou um erro genérico". $e->getMessage()], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);
 
-    return $this->conexao;
-
-
 }
-
+    return $this->conexao;
 }
 
 }
