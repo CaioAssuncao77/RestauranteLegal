@@ -10,9 +10,9 @@ class Database{
 private string $host = 'localhost';
 private string $database = 'restaurantelegal_db';
 private string $user = 'root';
-private string $pwd = '';
+private string $pwd = 'aa';
 private string $port = '3306';
-private ?PDO $conexao;
+private PDO| null $conexao;
 
 public function conectar(){
 

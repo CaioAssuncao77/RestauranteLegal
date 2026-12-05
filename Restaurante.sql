@@ -82,3 +82,4 @@ validade DATETIME NOT null
 );
 
 
+SELECT * FROM PRATOS

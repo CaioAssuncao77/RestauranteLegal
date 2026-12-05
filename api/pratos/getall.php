@@ -13,13 +13,13 @@ use RestauranteLegal\Config\Database;
 use RestauranteLegal\DAO\PratoDAO;
 use RestauranteLegal\DAO\BebidaDAO;
 
-$database = new Database();
-$db = $database->conectar();
-
-$pratoDAO = new PratoDAO($db);
-$bebidaDAO = new BebidaDAO($db);
 
 try {
+    $database = new Database();
+    $db = $database->conectar();
+    
+    $pratoDAO = new PratoDAO($db);
+    $bebidaDAO = new BebidaDAO($db);
     // Buscar pratos e bebidas
     $stmtPratos = $pratoDAO->getall();
     $stmtBebidas = $bebidaDAO->getall();
